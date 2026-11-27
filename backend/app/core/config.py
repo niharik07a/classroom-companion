@@ -9,7 +9,8 @@ class Settings(BaseSettings):
     APP_VERSION: str = "0.1.0"
     DEBUG: bool = True
 
-    DATABASE_URL: str = "sqlite:///./classroom_companion.db"
+    # PostgreSQL connection is supplied through the root .env file.
+    DATABASE_URL: str
 
     GROQ_API_KEY: str = ""
     TELEGRAM_BOT_TOKEN: str = ""

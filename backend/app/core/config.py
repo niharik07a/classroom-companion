@@ -9,13 +9,20 @@ class Settings(BaseSettings):
     APP_VERSION: str = "0.1.0"
     DEBUG: bool = True
 
-    # PostgreSQL connection is supplied through the root .env file.
+    # Database configuration
     DATABASE_URL: str
 
+    # AI and Telegram configuration
     GROQ_API_KEY: str = ""
     TELEGRAM_BOT_TOKEN: str = ""
 
+    # School configuration
     SCHOOL_TIMEZONE: str = "Asia/Kolkata"
+
+    # JWT authentication configuration
+    JWT_SECRET_KEY: str
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
     model_config = SettingsConfigDict(
         env_file=".env",
